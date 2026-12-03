@@ -1,0 +1,367 @@
+{
+  "created_at": "2026-12-04T07:02:18+09:00",
+  "items": [
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "46d57311d8059a6a2c956897f0eeb6a23e78d172ee6c76576d9b686dd84e7dde",
+      "canonical_url": "https://blog.naver.com/start8596/224499194188",
+      "fetched_at": "2026-12-04T07:01:33+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "fac2e3fb652c7bc3c9b98b76020d7914170cd0c63e84aa7360f7f6fff305a0e1",
+      "canonical_url": "https://blog.naver.com/digitalpeep/224501208265",
+      "fetched_at": "2026-12-04T07:01:34+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "0fc4d028d87435b5883a1269fae8001c256f3468f1c5d162e5fd156f6699edd6",
+      "canonical_url": "https://blog.naver.com/liinkconsulting/224493309832",
+      "fetched_at": "2026-12-04T07:01:35+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "89c14ea61a133eca284b726a6fa8549fcf6a5859fcd56edaf489657f0f5c6107",
+      "canonical_url": "https://blog.naver.com/saporo2373/224494866848",
+      "fetched_at": "2026-12-04T07:01:35+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "0b281e5b5b328713288564f264b7d8b3f25a0ff09b0b46cf5b375d95c1f29106",
+      "canonical_url": "https://blog.naver.com/griing_korea/224444040397",
+      "fetched_at": "2026-12-04T07:01:36+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "dad8438021cd55d02e06c736fb3e7a7094b33b6bc029ed4cdb973d1fb6756567",
+      "canonical_url": "https://blog.naver.com/ericdsk/224499191907",
+      "fetched_at": "2026-12-04T07:01:37+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "5a15b61879ffdc6694c7e3662b43ddffc5c164154cd920fbab0a93a37c57b22d",
+      "canonical_url": "https://blog.naver.com/pepe1200/224498831159",
+      "fetched_at": "2026-12-04T07:01:38+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "6c158344fb7eb74a513bdcaf940d4d03543f587a32d7e1cd379dfd552508d53e",
+      "canonical_url": "https://blog.naver.com/catch_job_for_it/224499508831",
+      "fetched_at": "2026-12-04T07:01:38+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "44a1c40f9ab4f2512e6f53a2b033ef6ac5b511c7dedd80f1d65b58e6b0b96824",
+      "canonical_url": "https://blog.naver.com/bumsooyaa/224497897507",
+      "fetched_at": "2026-12-04T07:01:39+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "3b47459f953174eccbbc9a30786b43ef2e981815801132b97954cd5addeb48c3",
+      "canonical_url": "https://blog.naver.com/donglechae/224489905325",
+      "fetched_at": "2026-12-04T07:01:41+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "613833a5742346690a7cdbf72795520b0ddd61f03220167c4be6045fa7ac6102",
+      "canonical_url": "https://blog.naver.com/k_d2lay/224466660829",
+      "fetched_at": "2026-12-04T07:01:42+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "610aae34cd353421ac9a24713c86d7f1ba4f8c515210244d62655a082c8458a9",
+      "canonical_url": "https://blog.naver.com/jth454/224487930954",
+      "fetched_at": "2026-12-04T07:01:42+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "df9af8aebeddadf162a781fee66fcddb93fad7ad1cfe0b6cbe1c929d816c4b4f",
+      "canonical_url": "https://blog.naver.com/cyberjmlee12/224469501941",
+      "fetched_at": "2026-12-04T07:01:43+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "70be2523e80f7076209ea009e6804237e5375060e5f6cf20845e6e743dc59b66",
+      "canonical_url": "https://blog.naver.com/bjyoung57/224481212736",
+      "fetched_at": "2026-12-04T07:01:44+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "955ee578bd1f7775e4472bfa13a9fdc3277b769d56ecffc580347ce654e8abbe",
+      "canonical_url": "https://blog.naver.com/ali_taek/224486227244",
+      "fetched_at": "2026-12-04T07:01:45+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "45c67b32ab39ecf65a79c21d1a29099ff1f9b0404fc709452f1fe2f8e1be3e99",
+      "canonical_url": "https://blog.naver.com/meritupinc/224482779700",
+      "fetched_at": "2026-12-04T07:01:46+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "7a81a9d48159678c9680d0ca0dbcaa599a3cd591cb6b75ca90811943286e3b88",
+      "canonical_url": "https://blog.naver.com/red_knight_/224492786871",
+      "fetched_at": "2026-12-04T07:01:47+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "2ce8eacd9873f02d742012286ad0e4301e72fc86bcdefb9584a902a093728127",
+      "canonical_url": "https://blog.naver.com/imin_96/224490055909",
+      "fetched_at": "2026-12-04T07:01:48+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "16e2121c35d94835f8e91f1894f28a7a254386f517d818c77b8b9e51cddacf95",
+      "canonical_url": "https://blog.naver.com/lyc2004y/224470355380",
+      "fetched_at": "2026-12-04T07:01:48+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "5ba375d5a81bedfcb402ac8f2556b269a3e92edeaa80b893011fd00b56681f26",
+      "canonical_url": "https://blog.naver.com/hongssi627/224494372817",
+      "fetched_at": "2026-12-04T07:01:49+09:00",
+      "retained_until": "2026-12-11",
+      "source": "naver",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "283d6a43-91f8-4036-a146-5d9ac96c4bcc",
+      "canonical_url": "https://velog.io/@osohyun0224/sohyun-move-to",
+      "fetched_at": "2026-12-04T07:01:51+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "edd35271-3d81-445f-b0cc-ffc8fb999471",
+      "canonical_url": "https://velog.io/@dfrake/LG-CNS-6%EA%B8%B0-%EC%B5%9C%EC%A2%85-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-14%EC%9D%BC%EC%B0%A8-TIL-%EA%B8%B0%ED%9A%8D-%EA%B0%99%EC%9D%80-%EB%AA%A9%ED%91%9C-%EB%8B%A4%EB%A5%B8-%EC%9D%B4%ED%95%B4",
+      "fetched_at": "2026-12-04T07:01:53+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "d64ffe1c-d5e6-48de-9c1f-63a08996047f",
+      "canonical_url": "https://velog.io/@0verfl0w767/velog-%ED%94%84%EB%A1%9C%ED%95%84%EA%B2%8C%EC%8B%9C%EA%B8%80-SVG-%EC%B9%B4%EB%93%9C-%EC%83%9D%EC%84%B1%EA%B8%B0",
+      "fetched_at": "2026-12-04T07:01:54+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "b1d8a6a4-804f-4e6b-a9ff-02fe2c0f30b4",
+      "canonical_url": "https://velog.io/@parkc31/Still-Kiroween-%EC%8B%9C%ED%97%98%EA%B8%B0%EA%B0%84%EA%B3%BC-%EA%B2%B9%EC%B9%9C-%ED%95%B4%EC%BB%A4%ED%86%A4%EC%9D%98-%EC%95%85%EB%AA%BD-%EA%B7%B8%EB%A6%AC%EA%B3%A0-%EA%B3%B5%EB%B6%80%ED%95%98%EB%8A%94-%EB%8F%99%EC%95%88-%EC%9D%BC%ED%95%9C-Kiro-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EB%93%A4",
+      "fetched_at": "2026-12-04T07:01:56+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "331fd02e-fcf3-461d-840e-57b398621bf6",
+      "canonical_url": "https://velog.io/@harudle/3000%EB%AA%85%ED%95%9C%ED%85%8C-300%EB%A7%8C%EC%9B%90-%EA%B8%B0%EB%B6%80%ED%96%88%EC%8A%B5%EB%8B%88%EB%8B%A4-jn6njk5k",
+      "fetched_at": "2026-12-04T07:01:57+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "a21a9087-db7f-4873-a762-173e0f9b3acc",
+      "canonical_url": "https://velog.io/@ev10422/NCAI-KNDA-05.-%EA%B2%8C%EC%9E%84-%EB%A7%88%EC%BC%80%ED%8C%85-%EC%9D%B8%EB%94%94-%EC%B0%BD%EC%97%85-SIDE-B-%EB%A7%88%EC%BC%80%ED%8C%85%EC%9A%A9%EC%96%B4-%EC%A0%95%EB%A6%AC",
+      "fetched_at": "2026-12-04T07:01:58+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "dec31f36-d334-4b1f-8fc3-ab3d8f8995d2",
+      "canonical_url": "https://velog.io/@vlmbuyd/%EC%95%84%EB%AC%B4%EB%8F%84-%EB%8C%80%EC%8B%A0-%EC%B9%98%EB%9F%AC%EC%A4%84-%EC%88%98-%EC%97%86%EB%8A%94-%EC%8B%9C%ED%97%98",
+      "fetched_at": "2026-12-04T07:02:00+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "4bc7aac4-cbc5-4c73-bfbc-08caae01e9df",
+      "canonical_url": "https://velog.io/@wlsdnr3564/%EA%B2%8C%EC%9E%84-%ED%99%8D%EB%B3%B4%EB%A5%BC-%EC%9C%84%ED%95%B4-%EC%9C%A0%ED%8A%9C%EB%B8%8C%EB%A5%BC-11%EB%85%84%EB%A7%8C%EC%97%90-%EB%8B%A4%EC%8B%9C-%EC%8B%9C%EC%9E%91",
+      "fetched_at": "2026-12-04T07:02:01+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "c3f428a9-5ab1-4366-aa22-6f5d2e9f5380",
+      "canonical_url": "https://velog.io/@tap_kim/multithreaded-javascript",
+      "fetched_at": "2026-12-04T07:02:03+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "502dece6-3238-45a8-b84a-bddcd78c1fea",
+      "canonical_url": "https://velog.io/@ev10422/NCAI-KNDA-04.-SIDE-B-%EC%A0%84%ED%88%AC-%EA%B8%B0%ED%9A%8D-%EA%B5%AC%EC%B2%B4%ED%99%94-Unity-%EA%B5%AC%ED%98%84-%EC%8B%9C%EC%9E%91",
+      "fetched_at": "2026-12-04T07:02:04+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "7d39bcd8-9b90-4afb-8092-e08059c8d6ac",
+      "canonical_url": "https://velog.io/@806gw/%EA%B3%B5%EB%8C%80%EC%97%90%EC%84%9C-%EC%82%B4%EC%95%84%EB%82%A8%EA%B8%B0",
+      "fetched_at": "2026-12-04T07:02:06+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "a22fa237-1b4f-4964-920b-048487bec78a",
+      "canonical_url": "https://velog.io/@dnflgkatjd/115%EB%B2%88%EC%A7%B8-TIL",
+      "fetched_at": "2026-12-04T07:02:07+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "0e6d2c36-061f-4159-b46b-eb2224491f9b",
+      "canonical_url": "https://velog.io/@osohyun0224/ai-speed-accessibility-testing",
+      "fetched_at": "2026-12-04T07:02:08+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "997ddc24-1c50-4d79-bde8-6a338c723e3f",
+      "canonical_url": "https://velog.io/@pinn99u/mini-GPT-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EC%A0%84%EC%97%90-%EC%A0%95%EB%A6%AC%ED%95%98%EB%8A%94-LLM-%EB%8F%99%EC%9E%91-%EC%9B%90%EB%A6%AC",
+      "fetched_at": "2026-12-04T07:02:09+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "028e27b5-a6fe-4658-9a1e-68c2877e9097",
+      "canonical_url": "https://velog.io/@cktmdwns604/%EB%86%80%EA%B3%A0%EC%9E%88%EB%8A%94-%EB%82%B4-GPU-%ED%8C%80%EC%9B%90%EC%97%90%EA%B2%8C-%EC%95%88%EC%A0%84%ED%95%98%EA%B2%8C-%EB%B9%8C%EB%A0%A4%EC%A4%84-%EC%88%98-%EC%97%86%EC%9D%84%EA%B9%8C-sdte2pqo",
+      "fetched_at": "2026-12-04T07:02:11+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "f7e54da4-6343-420d-a253-48caf0e4a993",
+      "canonical_url": "https://velog.io/@mkyu0917/LEFT-JOIN-%EB%92%A4-%EC%A7%9D-%EC%97%86%EB%8A%94-%ED%96%89-%EA%B3%A0%EB%A5%B4%EA%B8%B0",
+      "fetched_at": "2026-12-04T07:02:12+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "1e2ec546-2dcc-4095-9beb-41a23ef54607",
+      "canonical_url": "https://velog.io/@0verfl0w767/Velog-Editor-Plus-%EA%B8%80%EC%93%B0%EA%B8%B0%EB%A5%BC-%EB%8D%94-%EA%B0%95%EB%A0%A5%ED%95%98%EA%B2%8C",
+      "fetched_at": "2026-12-04T07:02:13+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "bd61c535-9607-4d64-8ef4-c1b7739a8271",
+      "canonical_url": "https://velog.io/@rlawlxo1234/JPA-%EC%98%81%EC%86%8D%EC%84%B1-%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%EC%97%90-%EB%8C%80%ED%95%B4-%EC%95%8C%EC%95%84%EB%B3%B4%EC%9E%90",
+      "fetched_at": "2026-12-04T07:02:15+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "0ba32fd5-fcf9-4190-a50c-7d00ee79d54c",
+      "canonical_url": "https://velog.io/@dev-hsl-960221/daum-mail-backend-hiring-review",
+      "fetched_at": "2026-12-04T07:02:16+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-04/blog_bodies.jsonl",
+      "candidate_id": "b07029d7-ebdf-498c-938a-c525ae25e217",
+      "canonical_url": "https://velog.io/@ms_moon/%EC%A0%9C%ED%92%88%EC%9D%84-%EB%A7%8C%EB%93%A4%EB%A9%B4%EC%84%9C-%ED%8C%80%EC%9D%84-%EC%83%9D%EA%B0%81%ED%95%98%EB%8B%A4",
+      "fetched_at": "2026-12-04T07:02:18+09:00",
+      "retained_until": "2026-12-11",
+      "source": "velog",
+      "status": "ok"
+    }
+  ],
+  "raw_dir": "raw/2026-12-04",
+  "retention_days": 7
+}
