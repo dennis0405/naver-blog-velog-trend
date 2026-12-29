@@ -13,10 +13,18 @@ from urllib.request import Request, urlopen
 FLIGHT_PUSH_RE = re.compile(
     r"self\.__next_f\.push\(\[1,(\"(?:\\.|[^\"\\])*\")\]\)"
 )
+CHALLENGE_TITLE = re.compile(
+    r"<title[^>]*>\s*Verify you are human\s*·\s*Velog\s*</title>", re.IGNORECASE
+)
 
 
 class VelogClientError(RuntimeError):
     pass
+
+
+class VelogChallengeError(VelogClientError):
+    def __init__(self, tab: str, status: int) -> None:
+        super().__init__(f"Velog {tab} HTTP {status}: human verification required")
 
 
 class VelogPayloadError(ValueError):
@@ -56,11 +64,21 @@ class VelogClient:
                         raise VelogClientError(f"Velog response exceeded {self.max_bytes} bytes")
                     charset = response.headers.get_content_charset() or "utf-8"
                     return raw.decode(charset, errors="replace")
-            except (HTTPError, URLError, TimeoutError, UnicodeDecodeError, VelogClientError) as exc:
+            except HTTPError as exc:
+                with exc:
+                    if exc.code == 403 and CHALLENGE_TITLE.search(
+                        exc.read(16384).decode("utf-8", errors="replace")
+                    ):
+                        raise VelogChallengeError(tab, exc.code) from None
+                last_error = exc
+                if 400 <= exc.code < 500 and exc.code not in {408, 429}:
+                    break
+            except (URLError, TimeoutError, UnicodeDecodeError, VelogClientError) as exc:
                 last_error = exc
             if attempt < self.retries - 1:
                 time.sleep(2**attempt)
-        raise VelogClientError(f"failed to fetch public Velog tab {tab}: {type(last_error).__name__}")
+        reason = f"HTTP {last_error.code}" if isinstance(last_error, HTTPError) else type(last_error).__name__
+        raise VelogClientError(f"failed to fetch public Velog tab {tab}: {reason}")
 
 
 def parse_velog_posts(
@@ -74,6 +92,8 @@ def parse_velog_posts(
         raise ValueError(f"unsupported Velog tab: {tab}")
     if limit < 1:
         raise ValueError("limit must be >= 1")
+    if CHALLENGE_TITLE.search(html_text[:16384]):
+        raise VelogChallengeError(tab, 200)
 
     records: list[dict[str, object]] = []
     seen_ids: set[str] = set()

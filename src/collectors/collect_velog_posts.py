@@ -3,8 +3,8 @@ from __future__ import annotations
 import argparse
 from typing import Protocol
 
-from src.clients.velog_client import VelogClient, parse_velog_posts
-from src.common.storage import raw_date_dir, write_jsonl
+from src.clients.velog_client import VelogChallengeError, VelogClient, parse_velog_posts
+from src.common.storage import raw_date_dir, read_jsonl, write_json, write_jsonl
 from src.common.time import now_kst_iso, resolve_date
 
 
@@ -20,19 +20,37 @@ def main() -> None:
     parser.add_argument("--date", default="today")
     parser.add_argument("--raw-dir", default="raw")
     parser.add_argument("--limit-per-tab", type=int, default=20)
+    parser.add_argument(
+        "--allow-challenge", action="store_true",
+        help="Record a Velog human verification block for a partial daily collection.",
+    )
     args = parser.parse_args()
 
     if args.limit_per_tab < 1:
         raise SystemExit("--limit-per-tab must be >= 1")
 
     date_value = resolve_date(args.date)
-    records = collect_public_posts(
-        client=VelogClient(),
-        tabs=DEFAULT_TABS,
-        limit_per_tab=args.limit_per_tab,
-        collected_at=now_kst_iso(),
-    )
-    write_jsonl(raw_date_dir(args.raw_dir, date_value) / "velog_posts.jsonl", records)
+    day = raw_date_dir(args.raw_dir, date_value)
+    posts = day / "velog_posts.jsonl"
+    blocked = day / "velog_blocked.json"
+    try:
+        records = collect_public_posts(
+            client=VelogClient(),
+            tabs=DEFAULT_TABS,
+            limit_per_tab=args.limit_per_tab,
+            collected_at=now_kst_iso(),
+        )
+    except VelogChallengeError as exc:
+        if not args.allow_challenge or posts.exists():
+            raise
+        for name in ("naver_search.jsonl", "naver_trend.jsonl"):
+            if not any(read_jsonl(day / name)):
+                raise SystemExit(f"{exc}. Missing Naver data in {name}") from None
+        write_json(blocked, {"reason": str(exc), "checked_at": now_kst_iso()})
+        print(f"::warning::{exc}. Partial collection (Naver only).")
+        return
+    write_jsonl(posts, records)
+    blocked.unlink(missing_ok=True)
 
 
 def collect_public_posts(

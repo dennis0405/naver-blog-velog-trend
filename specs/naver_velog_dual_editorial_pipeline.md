@@ -147,6 +147,7 @@ signals
 - 페이지마다 상위 20개의 공개 post object만 사용한다.
 - flight payload의 JSON string을 해석한 뒤 allowlisted post object만 받는다.
 - HTML 구조 또는 payload가 올바르지 않거나 한 탭에서 유효 후보를 하나도 찾지 못하면 명확히 실패한다. 빈 성공 파일을 만들지 않는다.
+- 일일 실행에서 Velog의 사람 확인 화면을 식별하면 해당 소스를 차단 상태로 기록하고 경고한다. 당일 Velog 파일이 없고 Naver 검색·추이·본문 수집이 유효할 때만 Naver 쿼터 내에서 부분 수집을 허용한다. 일반 HTTP 오류와 파싱 실패는 계속 실행을 중단한다.
 - 같은 글이 두 탭에 있으면 `tabs`와 `tab_ranks`를 합친다.
 - 본문 fetch는 기존 `PublicBodyFetcher`의 공개 HTML 경로를 재사용한다.
 

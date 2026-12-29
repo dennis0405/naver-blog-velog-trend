@@ -23,12 +23,17 @@ def write_daily_collection_report(
     search_path = raw_date / "naver_search.jsonl"
     trend_path = raw_date / "naver_trend.jsonl"
     velog_path = raw_date / "velog_posts.jsonl"
+    blocked_path = raw_date / "velog_blocked.json"
     bodies_path = raw_date / "blog_bodies.jsonl"
     manifest_path = raw_date / "body_manifest.json"
 
     search_records = list(read_jsonl(search_path))
     trend_records = list(read_jsonl(trend_path))
     velog_records = list(read_jsonl(velog_path))
+    velog_status = "collected" if velog_records else "missing"
+    if blocked_path.exists():
+        reason = json.loads(blocked_path.read_text(encoding="utf-8"))["reason"]
+        velog_status = f"blocked ({reason})"
     body_records = list(read_jsonl(bodies_path))
     ranked_candidates = _read_ranked_candidates(derived_dir, date_value, limit=30)
     reference_targets = _read_reference_targets(derived_dir, date_value, limit=30)
@@ -60,6 +65,7 @@ def write_daily_collection_report(
         f"- target_queries: {len(target_queries)}",
         f"- total_candidates: {len(search_records) + len(velog_records)}",
         f"- naver_candidates: {len(search_records)}",
+        f"- velog_status: {velog_status}",
         f"- velog_candidates: {len(velog_records)}",
         f"- unique_candidates: {len(unique_links)}",
         f"- body_fetch_candidates: {len(body_records)}",
@@ -166,7 +172,8 @@ def write_daily_collection_report(
             f"- raw_dir: {raw_date}",
             f"- naver_search_jsonl: {search_path}",
             f"- naver_trend_jsonl: {trend_path}",
-            f"- velog_posts_jsonl: {velog_path}",
+            (f"- velog_blocked_json: {blocked_path}" if blocked_path.exists()
+             else f"- velog_posts_jsonl: {velog_path}"),
             f"- blog_bodies_jsonl: {bodies_path}",
             f"- body_manifest_json: {manifest_path}",
         ]

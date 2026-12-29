@@ -5,6 +5,11 @@ on:
     # GitHub Actions cron is UTC. This runs at 08:00 KST.
     - cron: "0 23 * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate collection and ranking without committing data"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -24,7 +29,10 @@ jobs:
         run: |
           pip install -r requirements.txt
 
-      - name: Stage 1 - collect Naver and Velog metadata and public bodies
+      - name: Set collection date
+        run: echo "RUN_DATE=$(TZ=Asia/Seoul date +%F)" >> "$GITHUB_ENV"
+
+      - name: Stage 1 - collect Naver metadata
         env:
           NAVER_API_PROVIDER: ${{ secrets.NAVER_API_PROVIDER }}
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
@@ -32,20 +40,31 @@ jobs:
           NAVER_API_HUB_CLIENT_ID: ${{ secrets.NAVER_API_HUB_CLIENT_ID }}
           NAVER_API_HUB_CLIENT_SECRET: ${{ secrets.NAVER_API_HUB_CLIENT_SECRET }}
         run: |
-          python3 -m src.collectors.collect_naver_search --date today --layers all
-          python3 -m src.collectors.collect_naver_trend --date today
-          python3 -m src.collectors.collect_velog_posts --date today --raw-dir raw
-          python3 -m src.collectors.fetch_blog_bodies --date today --raw-dir raw
+          python3 -m src.collectors.collect_naver_search --date "$RUN_DATE" --layers all
+          python3 -m src.collectors.collect_naver_trend --date "$RUN_DATE"
+
+      - name: Collect Velog metadata and public bodies
+        run: |
+          python3 -m src.collectors.collect_velog_posts --date "$RUN_DATE" --raw-dir raw --allow-challenge
+          python3 -m src.collectors.fetch_blog_bodies --date "$RUN_DATE" --raw-dir raw
 
       - name: Stage 2 - rank candidates, extract reference targets, and prune retention
         run: |
-          scripts/rank_targets_local.sh today
-          python3 -m src.maintenance.prune_raw_data --raw-dir raw --derived-dir data/derived --report-dir data/reports/daily --keep-days 7
+          scripts/rank_targets_local.sh "$RUN_DATE"
+          python3 -m src.maintenance.prune_raw_data --date "$RUN_DATE" --raw-dir raw --derived-dir data/derived --report-dir data/reports/daily --keep-days 7
+          grep -E '^- (naver_candidates|velog_status|velog_candidates|body_fetch_candidates|ranked_candidates|reference_targets):' \
+            "data/reports/daily/$RUN_DATE.md" > "$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"
 
       - name: Commit raw data, ranking data, and reports
+        if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "blog-agent-bot"
           git config user.email "blog-agent-bot@example.com"
-          git add raw data/reports data/derived || true
-          git commit -m "chore: daily naver and velog blog pipeline" || echo "No changes"
+          git add raw data/reports data/derived
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "chore: daily naver and velog blog pipeline"
           git push

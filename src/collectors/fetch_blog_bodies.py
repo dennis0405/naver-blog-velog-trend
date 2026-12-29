@@ -73,6 +73,12 @@ def main() -> None:
             }
         )
 
+    if (raw_path / "velog_blocked.json").exists() and not any(
+        row["source"] == "naver" and row["status"] == "ok" and row["body_text"].strip()
+        for row in body_records
+    ):
+        raise SystemExit("Velog blocked and no usable Naver bodies collected")
+
     write_jsonl(raw_path / "blog_bodies.jsonl", body_records)
     write_json(
         raw_path / "body_manifest.json",

@@ -1,11 +1,74 @@
 from __future__ import annotations
 
+import io
 import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
+from urllib.error import HTTPError
 
-from src.clients.velog_client import VelogPayloadError, parse_velog_posts
-from src.collectors.collect_velog_posts import collect_public_posts
+from src.clients.velog_client import VelogClient, VelogClientError, VelogPayloadError, parse_velog_posts
+from src.collectors.collect_velog_posts import collect_public_posts, main
 from src.collectors.fetch_blog_bodies import select_body_candidates
+from src.common.report import write_daily_collection_report
+
+
+CHALLENGE = "<html><title>Verify you are human · Velog</title></html>"
+
+
+class VelogAvailabilityTests(unittest.TestCase):
+    @patch("src.clients.velog_client.time.sleep")
+    def test_403_challenge_fails_fast_in_strict_mode(self, sleep) -> None:
+        error = HTTPError("https://velog.io/trending/week", 403, "Forbidden", {}, io.BytesIO(CHALLENGE.encode()))
+        with patch("src.clients.velog_client.urlopen", side_effect=error):
+            with self.assertRaisesRegex(VelogClientError, "trending_week.*403.*human"):
+                VelogClient().fetch_tab_html("trending_week")
+        sleep.assert_not_called()
+
+    def test_normal_forbidden_response_is_not_a_challenge(self) -> None:
+        error = HTTPError("https://velog.io/curated", 403, "Forbidden", {}, io.BytesIO(b"denied"))
+        with patch("src.clients.velog_client.urlopen", side_effect=error):
+            with self.assertRaisesRegex(VelogClientError, "curated.*403$"):
+                VelogClient(retries=1).fetch_tab_html("curated")
+
+    def test_daily_challenge_is_visible_and_clears_on_recovery(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            day = Path(tmp) / "2026-12-29"
+            day.mkdir()
+            (day / "naver_search.jsonl").write_text('{"id":"one"}\n')
+            (day / "naver_trend.jsonl").write_text('{"topic_group":"one"}\n')
+            args = ["collect", "--raw-dir", tmp, "--date", day.name, "--allow-challenge"]
+            page = _flight_html([_post("one", "첫 글", "writer", "one")])
+            with patch("sys.argv", args), patch.object(VelogClient, "fetch_tab_html") as fetch:
+                fetch.side_effect = [page, CHALLENGE]
+                main()
+                self.assertFalse((day / "velog_posts.jsonl").exists())
+                report = write_daily_collection_report(
+                    date_value=day.name, raw_dir=tmp, report_dir=tmp, derived_dir=tmp
+                )
+                self.assertIn("velog_status: blocked", report.read_text())
+                self.assertIn("curated", report.read_text())
+                fetch.side_effect = [page, page]
+                main()
+                self.assertFalse((day / "velog_blocked.json").exists())
+                self.assertEqual(json.loads((day / "velog_posts.jsonl").read_text())["id"], "one")
+                fetch.side_effect = [CHALLENGE]
+                with self.assertRaises(VelogClientError):
+                    main()
+                self.assertEqual(json.loads((day / "velog_posts.jsonl").read_text())["id"], "one")
+
+    def test_challenge_without_naver_data_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch("sys.argv", ["collect", "--raw-dir", tmp, "--allow-challenge"]):
+            with patch.object(VelogClient, "fetch_tab_html", return_value=CHALLENGE):
+                with self.assertRaisesRegex(SystemExit, "Naver"):
+                    main()
+
+    def test_daily_mode_still_rejects_invalid_payload(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch("sys.argv", ["collect", "--raw-dir", tmp, "--allow-challenge"]):
+            with patch.object(VelogClient, "fetch_tab_html", return_value="<html>empty</html>"):
+                with self.assertRaises(VelogPayloadError):
+                    main()
 
 
 class VelogCollectionTests(unittest.TestCase):
