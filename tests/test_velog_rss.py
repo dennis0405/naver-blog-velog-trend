@@ -136,6 +136,56 @@ class VelogRssTests(unittest.TestCase):
             self.assertIn("- velog_status: partial", report)
             self.assertIn("- velog_reference_targets: 0", report)
 
+    def test_missing_item_uses_next_same_tab_post_and_keeps_failed_record(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            day = Path(tmp) / "2026-12-29"
+            day.mkdir()
+            candidates = [
+                {
+                    "source": "velog",
+                    "id": f"{tab}-{rank}",
+                    "canonical_url": f"https://velog.io/@writer/{tab}-{rank}",
+                    "rank": rank,
+                    "search_layer": "velog",
+                    "body_fetch_eligible": True,
+                    "tabs": [tab],
+                    "tab_ranks": {tab: rank},
+                }
+                for tab in ("trending_week", "curated")
+                for rank in range(1, 13)
+            ]
+            write_jsonl(day / "velog_posts.jsonl", candidates)
+            feed = _feed(
+                *[
+                    (p["canonical_url"], p["id"])
+                    for p in candidates
+                    if p["id"] != "curated-8"
+                ]
+            )
+            with (
+                patch("sys.argv", ["fetch", "--raw-dir", tmp, "--date", day.name]),
+                patch(
+                    "src.clients.velog_client.urlopen", return_value=io.BytesIO(feed)
+                ) as get,
+            ):
+                fetch_bodies()
+            get.assert_called_once()
+            rows = list(read_jsonl(day / "blog_bodies.jsonl"))
+            self.assertEqual(sum(r["status"] == "ok" for r in rows), 20)
+            self.assertEqual(len(rows), 21)
+            self.assertEqual(rows[-1]["candidate_id"], "curated-11")
+            self.assertEqual(rows[-1]["rank"], 11)
+            self.assertEqual(rows[-1]["replacement_for"], "curated-8")
+            missing = next(r for r in rows if r["candidate_id"] == "curated-8")
+            self.assertEqual(missing["status"], "error")
+            self.assertEqual(missing["body_text"], "")
+            report = write_daily_collection_report(
+                date_value=day.name, raw_dir=tmp, report_dir=tmp, derived_dir=tmp
+            ).read_text()
+            self.assertIn("- velog_bodies_ok: 20/21", report)
+            self.assertIn("- velog_body_replacements: 1", report)
+            self.assertIn("- velog_status: collected (with RSS replacements)", report)
+
     def test_total_rss_failure_does_not_overwrite_previous_bodies(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             day = Path(tmp) / "2026-12-29"
@@ -162,3 +212,49 @@ class VelogRssTests(unittest.TestCase):
             ):
                 fetch_bodies()
             self.assertEqual(existing.read_text(), '{"source":"velog"}\n')
+
+    def test_backfill_is_bounded_and_does_not_expand_on_feed_errors(self) -> None:
+        for xml, attempts in [(_feed(), 2), (b"invalid", 1)]:
+            with self.subTest(xml=xml), tempfile.TemporaryDirectory() as tmp:
+                day = Path(tmp) / "2026-12-29"
+                day.mkdir()
+                config = day / "test.yaml"
+                config.write_text(
+                    "collection:\n  max_velog_body_fetch: 1\n  body_fetch_layers:\n    - velog\n"
+                )
+                write_jsonl(
+                    day / "velog_posts.jsonl",
+                    [
+                        {
+                            "id": str(i),
+                            "source": "velog",
+                            "search_layer": "velog",
+                            "canonical_url": f"https://velog.io/@writer{i}/post",
+                            "rank": i,
+                            "tab_ranks": {"curated": i},
+                            "body_fetch_eligible": True,
+                        }
+                        for i in range(1, 4)
+                    ],
+                )
+                with (
+                    patch(
+                        "sys.argv",
+                        [
+                            "fetch",
+                            "--raw-dir",
+                            tmp,
+                            "--date",
+                            day.name,
+                            "--config",
+                            str(config),
+                        ],
+                    ),
+                    patch(
+                        "src.clients.velog_client.urlopen",
+                        side_effect=[io.BytesIO(xml) for _ in range(attempts)],
+                    ) as get,
+                    self.assertRaisesRegex(SystemExit, "Velog"),
+                ):
+                    fetch_bodies()
+                self.assertEqual(get.call_count, attempts)

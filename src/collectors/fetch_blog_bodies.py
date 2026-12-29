@@ -1,12 +1,12 @@
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
+from collections import defaultdict, deque
 from pathlib import Path
 from typing import Any
 
 from src.clients.body_fetcher import PublicBodyFetcher
-from src.clients.velog_rss import VelogRssFetcher
+from src.clients.velog_rss import RSS_ITEM_MISSING, VelogRssFetcher
 from src.common.config import collection_config, load_yaml
 from src.common.storage import raw_date_dir, read_jsonl, write_json, write_jsonl
 from src.common.time import now_kst_iso, resolve_date, retained_until
@@ -39,12 +39,25 @@ def main() -> None:
 
     html_fetcher = PublicBodyFetcher()
     rss_fetcher = VelogRssFetcher()
+    used = {row.get("canonical_url") for row in selected}
+    reserves = [
+        row for row in candidates
+        if _candidate_source(row) == "velog" and row.get("body_fetch_eligible")
+        and row.get("search_layer") in body_layers and row.get("canonical_url") not in used
+    ]
+    queue: deque[tuple[dict[str, Any], str | None]] = deque((row, None) for row in selected)
     body_records: list[dict[str, Any]] = []
     manifest_items: list[dict[str, Any]] = []
-    for candidate in selected:
+    while queue:
+        candidate, replacement_for = queue.popleft()
         is_velog = _candidate_source(candidate) == "velog"
         fetcher = rss_fetcher if is_velog else html_fetcher
         result = fetcher.fetch_text(str(candidate.get("canonical_url") or candidate.get("link")))
+        # Try one alternate only when a valid feed omits the requested permalink.
+        if is_velog and replacement_for is None and result.error == RSS_ITEM_MISSING:
+            alternate = _take_same_tab_alternate(candidate, reserves)
+            if alternate:
+                queue.append((alternate, candidate["id"]))
         body_record = {
             "candidate_id": candidate.get("id"),
             "search_layer": candidate.get("search_layer"),
@@ -64,6 +77,8 @@ def main() -> None:
             "source": _candidate_source(candidate),
             "fetch_source": "velog_author_rss" if is_velog else "public_blog_body_fetch",
         }
+        if replacement_for is not None:
+            body_record["replacement_for"] = replacement_for
         body_records.append(body_record)
         manifest_items.append(
             {
@@ -83,7 +98,8 @@ def main() -> None:
         message = f"Velog RSS failed for {len(failed)}/{len(velog)} posts. First error: {failed[0]['error']}"
         if len(failed) == len(velog):
             raise SystemExit(message)
-        print(f"::warning::{message}")
+        recovered = sum("replacement_for" in row and row["status"] == "ok" for row in velog)
+        print(f"::warning::{message}. Same-tab replacements: {recovered}")
 
     if (raw_path / "velog_blocked.json").exists() and not any(
         row["source"] == "naver" and row["status"] == "ok" and row["body_text"].strip()
@@ -101,6 +117,21 @@ def main() -> None:
             "items": manifest_items,
         },
     )
+
+
+def _take_same_tab_alternate(
+    candidate: dict[str, Any], reserves: list[dict[str, Any]]
+) -> dict[str, Any] | None:
+    ranks = candidate.get("tab_ranks", {})
+    if not ranks:
+        return None
+    tab = min(ranks, key=ranks.get)
+    same_tab = [row for row in reserves if tab in row.get("tab_ranks", {})]
+    if not same_tab:
+        return None
+    alternate = min(same_tab, key=lambda row: row["tab_ranks"][tab])
+    reserves.remove(alternate)
+    return alternate
 
 
 def select_body_candidates(

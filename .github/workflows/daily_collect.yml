@@ -52,7 +52,7 @@ jobs:
         run: |
           scripts/rank_targets_local.sh "$RUN_DATE"
           python3 -m src.maintenance.prune_raw_data --date "$RUN_DATE" --raw-dir raw --derived-dir data/derived --report-dir data/reports/daily --keep-days 7
-          grep -E '^- (naver_candidates|velog_(status|trending_week|curated|candidates|bodies_ok|reference_targets)|body_fetch_candidates|ranked_candidates|reference_targets):' \
+          grep -E '^- (naver_candidates|velog_(status|trending_week|curated|candidates|bodies_ok|body_replacements|reference_targets)|body_fetch_candidates|ranked_candidates|reference_targets):' \
             "data/reports/daily/$RUN_DATE.md" > "$GITHUB_STEP_SUMMARY"
           cat "$GITHUB_STEP_SUMMARY"
 

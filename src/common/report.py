@@ -37,8 +37,10 @@ def write_daily_collection_report(
     body_records = list(read_jsonl(bodies_path))
     velog_bodies = [row for row in body_records if row.get("source") == "velog"]
     velog_ok = sum(row.get("status") == "ok" for row in velog_bodies)
+    replacements = sum("replacement_for" in row and row.get("status") == "ok" for row in velog_bodies)
     if velog_records and velog_ok < len(velog_bodies):
-        velog_status = "partial (RSS)"
+        initial_count = sum("replacement_for" not in row for row in velog_bodies)
+        velog_status = "collected (with RSS replacements)" if velog_ok == initial_count else "partial (RSS)"
     ranked_candidates = _read_ranked_candidates(derived_dir, date_value, limit=30)
     reference_targets = _read_reference_targets(derived_dir, date_value, limit=30)
     ranked_candidate_count = _count_derived_rows(derived_dir, "candidates", date_value)
@@ -74,6 +76,7 @@ def write_daily_collection_report(
         f"- velog_curated: {sum('curated' in row.get('tabs', []) for row in velog_records)}",
         f"- velog_candidates: {len(velog_records)}",
         f"- velog_bodies_ok: {velog_ok}/{len(velog_bodies)}",
+        f"- velog_body_replacements: {replacements}",
         f"- velog_reference_targets: {sum(row.get('source') == 'velog' for row in reference_targets)}",
         f"- unique_candidates: {len(unique_links)}",
         f"- body_fetch_candidates: {len(body_records)}",

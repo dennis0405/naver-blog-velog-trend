@@ -15,6 +15,7 @@ from src.common.text import extract_text_and_iframes
 
 # Some author feeds contain stray backspaces in unrelated posts' CDATA.
 INVALID_XML_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")
+RSS_ITEM_MISSING = "post missing from author RSS"
 
 
 def parse_author_feed(xml: str) -> dict[str, str]:
@@ -64,9 +65,7 @@ class VelogRssFetcher:
 
         html = self.feeds[username].get(path)
         if html is None:
-            return BodyFetchResult(
-                url, feed_url, "error", "", "post missing from author RSS"
-            )
+            return BodyFetchResult(url, feed_url, "error", "", RSS_ITEM_MISSING)
         try:
             text, _ = extract_text_and_iframes(html, url)
         except ValueError:
