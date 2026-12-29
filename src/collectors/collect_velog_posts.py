@@ -1,18 +1,10 @@
 from __future__ import annotations
 
 import argparse
-from typing import Protocol
 
-from src.clients.velog_client import VelogChallengeError, VelogClient, parse_velog_posts
+from src.clients.velog_client import TABS, VelogChallengeError, VelogClient
 from src.common.storage import raw_date_dir, read_jsonl, write_json, write_jsonl
 from src.common.time import now_kst_iso, resolve_date
-
-
-DEFAULT_TABS = ("trending_week", "curated")
-
-
-class VelogPageClient(Protocol):
-    def fetch_tab_html(self, tab: str) -> str: ...
 
 
 def main() -> None:
@@ -36,7 +28,7 @@ def main() -> None:
     try:
         records = collect_public_posts(
             client=VelogClient(),
-            tabs=DEFAULT_TABS,
+            tabs=TABS,
             limit_per_tab=args.limit_per_tab,
             collected_at=now_kst_iso(),
         )
@@ -55,7 +47,7 @@ def main() -> None:
 
 def collect_public_posts(
     *,
-    client: VelogPageClient,
+    client: VelogClient,
     tabs: tuple[str, ...],
     limit_per_tab: int,
     collected_at: str,
@@ -66,7 +58,7 @@ def collect_public_posts(
     merged: dict[str, dict[str, object]] = {}
     order: list[str] = []
     for tab in tabs:
-        posts = parse_velog_posts(client.fetch_tab_html(tab), tab=tab, limit=limit_per_tab)
+        posts = client.fetch_posts(tab, limit=limit_per_tab)
         for post in posts:
             canonical_url = str(post["canonical_url"])
             if canonical_url not in merged:

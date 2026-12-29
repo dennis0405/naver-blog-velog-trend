@@ -35,7 +35,7 @@ Naver·Velog Tech Blog Pipeline은 한국어 기술 블로그 제작을 지원�
 - 스타일 추출과 초안 검토에 사용할 Codex CLI
 - 저장소 로컬 스킬을 읽을 수 있는 Codex 환경
 
-Velog는 로그인하지 않고 공개된 트렌딩·추천 페이지를 읽는다. 별도 계정이나 브라우저 자동화는 필요하지 않다.
+Velog는 웹에서 사용하는 공개 캐시 API로 목록을 읽고 작성자별 RSS에서 본문을 가져온다. 별도 계정이나 브라우저 자동화는 필요하지 않다.
 
 ### 설치
 
@@ -140,7 +140,7 @@ raw/{date}/naver_trend.jsonl
 
 ### 2. Velog 트렌딩·추천 글 수집
 
-Velog의 공개 트렌딩 주간 탭과 추천 탭에서 각각 상위 20개를 가져온다.
+Velog의 [주간 트렌딩](https://cache.velcdn.com/api/trending-posts?timeframe=week&limit=20&offset=0)과 [추천](https://cache.velcdn.com/api/curated-posts)에서 각각 상위 20개를 가져온다. 주간 트렌딩에서는 Velog 웹과 같은 방식으로 `sponsored-feeds`에 등록된 글을 제외한다.
 
 ```bash
 python3 -m src.collectors.collect_velog_posts \
@@ -155,7 +155,7 @@ python3 -m src.collectors.collect_velog_posts \
 raw/{date}/velog_posts.jsonl
 ```
 
-공개 페이지 응답이 비었거나 예상 형식과 다르면 성공으로 기록하지 않고 작업을 중단한다. Velog의 페이지 구조가 바뀌면 파서 테스트 데이터와 클라이언트를 함께 고쳐야 한다.
+광고나 중복 등으로 글이 부족하면 다음 페이지까지 확인한다. 캐시 응답 형식이 잘못됐거나 한 탭이라도 목표 개수에 미달하면 기존 목록을 덮어쓰기 전에 중단한다. 캐시 API는 Velog 웹 구현에 따라 바뀔 수 있다.
 
 일일 워크플로는 `--allow-challenge`를 사용한다. 두 탭 중 한 곳이라도 Velog의 사람 확인 화면을 반환하면 해당 일자의 Velog 수집을 중단하고 Actions 경고와 일일 보고서에 차단 사유를 남긴다. 이때 `raw/{date}/velog_blocked.json`에 확인 시각과 사유를 저장한다. 네이버 검색 결과, 추이, 읽을 수 있는 본문이 모두 있어야 네이버 표본만으로 선별을 이어간다. 네이버 한도는 15개로 유지한다.
 
@@ -169,7 +169,11 @@ Naver와 Velog 메타데이터를 모두 모은 뒤 본문 수집기를 한 번 
 python3 -m src.collectors.fetch_blog_bodies --date today --raw-dir raw
 ```
 
-Naver는 설정에 맞는 상위 검색 후보를, Velog는 최대 20개를 고른다. 로그인이나 접근 제한은 우회하지 않는다. 수집한 본문과 manifest는 다음 경로에 쓴다.
+Naver는 설정에 맞는 상위 검색 후보를 고른다. Velog는 두 탭을 합친 뒤 최대 20개를 고르고 `https://v3.velog.io/rss/@{username}`에서 글 주소가 일치하는 본문만 읽는다. 같은 작성자의 피드는 실행 중 한 번만 읽는다.
+
+RSS에서 글이 빠졌거나 일치하는 본문이 모호하면 해당 글을 오류로 기록하고 선별에서 제외한다. 일부만 가져오면 경고를 남기고, 선택한 Velog 본문을 모두 가져오지 못하면 작업을 중단한다. Actions 요약과 일일 보고서에서 탭별 수집 건수, 중복 제거 후 후보 수, 본문 성공 건수와 최종 선별 건수를 따로 확인할 수 있다.
+
+수집한 본문과 manifest는 다음 경로에 쓴다.
 
 ```text
 raw/{date}/blog_bodies.jsonl

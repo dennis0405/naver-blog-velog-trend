@@ -35,6 +35,10 @@ def write_daily_collection_report(
         reason = json.loads(blocked_path.read_text(encoding="utf-8"))["reason"]
         velog_status = f"blocked ({reason})"
     body_records = list(read_jsonl(bodies_path))
+    velog_bodies = [row for row in body_records if row.get("source") == "velog"]
+    velog_ok = sum(row.get("status") == "ok" for row in velog_bodies)
+    if velog_records and velog_ok < len(velog_bodies):
+        velog_status = "partial (RSS)"
     ranked_candidates = _read_ranked_candidates(derived_dir, date_value, limit=30)
     reference_targets = _read_reference_targets(derived_dir, date_value, limit=30)
     ranked_candidate_count = _count_derived_rows(derived_dir, "candidates", date_value)
@@ -66,7 +70,11 @@ def write_daily_collection_report(
         f"- total_candidates: {len(search_records) + len(velog_records)}",
         f"- naver_candidates: {len(search_records)}",
         f"- velog_status: {velog_status}",
+        f"- velog_trending_week: {sum('trending_week' in row.get('tabs', []) for row in velog_records)}",
+        f"- velog_curated: {sum('curated' in row.get('tabs', []) for row in velog_records)}",
         f"- velog_candidates: {len(velog_records)}",
+        f"- velog_bodies_ok: {velog_ok}/{len(velog_bodies)}",
+        f"- velog_reference_targets: {sum(row.get('source') == 'velog' for row in reference_targets)}",
         f"- unique_candidates: {len(unique_links)}",
         f"- body_fetch_candidates: {len(body_records)}",
         f"- ranked_candidates: {ranked_candidate_count}",

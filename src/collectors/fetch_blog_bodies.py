@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from src.clients.body_fetcher import PublicBodyFetcher
+from src.clients.velog_rss import VelogRssFetcher
 from src.common.config import collection_config, load_yaml
 from src.common.storage import raw_date_dir, read_jsonl, write_json, write_jsonl
 from src.common.time import now_kst_iso, resolve_date, retained_until
@@ -36,10 +37,13 @@ def main() -> None:
         source_limits={"velog": max_velog},
     )
 
-    fetcher = PublicBodyFetcher()
+    html_fetcher = PublicBodyFetcher()
+    rss_fetcher = VelogRssFetcher()
     body_records: list[dict[str, Any]] = []
     manifest_items: list[dict[str, Any]] = []
     for candidate in selected:
+        is_velog = _candidate_source(candidate) == "velog"
+        fetcher = rss_fetcher if is_velog else html_fetcher
         result = fetcher.fetch_text(str(candidate.get("canonical_url") or candidate.get("link")))
         body_record = {
             "candidate_id": candidate.get("id"),
@@ -58,7 +62,7 @@ def main() -> None:
             "body_text": result.body_text,
             "text_length": len(result.body_text),
             "source": _candidate_source(candidate),
-            "fetch_source": "public_blog_body_fetch",
+            "fetch_source": "velog_author_rss" if is_velog else "public_blog_body_fetch",
         }
         body_records.append(body_record)
         manifest_items.append(
@@ -72,6 +76,14 @@ def main() -> None:
                 "retained_until": retained_until(date_value, int(collection.get("raw_retention_days", 7))),
             }
         )
+
+    velog = [row for row in body_records if row["source"] == "velog"]
+    failed = [row for row in velog if row["status"] != "ok"]
+    if failed:
+        message = f"Velog RSS failed for {len(failed)}/{len(velog)} posts. First error: {failed[0]['error']}"
+        if len(failed) == len(velog):
+            raise SystemExit(message)
+        print(f"::warning::{message}")
 
     if (raw_path / "velog_blocked.json").exists() and not any(
         row["source"] == "naver" and row["status"] == "ok" and row["body_text"].strip()

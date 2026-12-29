@@ -39,7 +39,7 @@ Status: Approved by user on 2026-08-11
 - Codex CLI 기반 local style extraction
 - repository-local Codex skills
 
-새 Python dependency는 추가하지 않는다. Velog 페이지는 비로그인 공개 HTML의 Next.js flight payload를 읽으며 외부 응답을 untrusted data로 검증한다.
+새 Python dependency는 추가하지 않는다. Velog의 공개 캐시 JSON과 작성자 RSS를 비로그인으로 읽고 외부 응답을 검증한다.
 
 ## Commands
 
@@ -67,7 +67,8 @@ python3 -m compileall -q src scripts tests
 ## Project Structure
 
 ```text
-src/clients/velog_client.py                 # 공개 목록 HTML 요청과 flight payload parsing
+src/clients/velog_client.py                 # 공개 캐시 요청과 목록 검증
+src/clients/velog_rss.py                    # 작성자 RSS에서 글 주소가 일치하는 본문 추출
 src/collectors/collect_velog_posts.py       # trending/curated metadata JSONL 생성
 src/collectors/fetch_blog_bodies.py         # Naver·Velog 후보 본문 수집
 src/rankers/score_candidates.py             # 플랫폼별 점수와 쿼터 통합
@@ -143,13 +144,12 @@ signals
 
 ### Velog Collection
 
-- `https://velog.io/trending/week`와 `https://velog.io/curated`를 각각 요청한다.
-- 페이지마다 상위 20개의 공개 post object만 사용한다.
-- flight payload의 JSON string을 해석한 뒤 allowlisted post object만 받는다.
-- HTML 구조 또는 payload가 올바르지 않거나 한 탭에서 유효 후보를 하나도 찾지 못하면 명확히 실패한다. 빈 성공 파일을 만들지 않는다.
+- `https://cache.velcdn.com/api/`의 `trending-posts`(week)와 `curated-posts`를 조회한다.
+- 주간 트렌딩은 `sponsored-feeds`에 포함된 글을 제외한다. 탭별 응답 순서대로 중복을 제거하고 유효한 공개 글 20개씩을 선택한다.
+- 응답이 올바르지 않거나 다음 페이지까지 확인해도 탭별 목표 수에 미달하면 기존 목록을 보존하고 실패한다.
 - 일일 실행에서 Velog의 사람 확인 화면을 식별하면 해당 소스를 차단 상태로 기록하고 경고한다. 당일 Velog 파일이 없고 Naver 검색·추이·본문 수집이 유효할 때만 Naver 쿼터 내에서 부분 수집을 허용한다. 일반 HTTP 오류와 파싱 실패는 계속 실행을 중단한다.
 - 같은 글이 두 탭에 있으면 `tabs`와 `tab_ranks`를 합친다.
-- 본문 fetch는 기존 `PublicBodyFetcher`의 공개 HTML 경로를 재사용한다.
+- 두 탭을 합친 후보 중 최대 20개에 대해 작성자별 공개 RSS에서 동일한 글 주소의 본문을 찾는다. 일치하는 항목이 하나이고 본문이 비어 있지 않아야 성공이다. 부분 실패는 기록하고 전부 실패하면 중단한다. Naver는 기존 `PublicBodyFetcher`를 사용한다.
 
 ### Source-Specific Scores
 
@@ -245,13 +245,14 @@ quality report는 전체, Velog, Naver와 cross-platform factual consistency 판
 예시 interface:
 
 ```python
-def parse_velog_posts(html_text: str, *, tab: str, limit: int = 20) -> list[dict[str, object]]:
-    """Return validated, ordered public Velog posts from a flight payload."""
+def parse_velog_posts(rows: Iterable[object], *, tab: str, limit: int = 20,
+                      excluded: set[str] | None = None) -> list[dict[str, object]]:
+    """Return validated public Velog posts in feed order."""
 ```
 
 ## Testing Strategy
 
-- Velog flight payload parsing과 validation은 network 없는 unit test로 검증한다.
+- Velog 캐시 JSON과 RSS 처리, 순위 및 본문 일치 여부는 네트워크 없는 단위 테스트로 검증한다.
 - collector는 fake client와 temporary directory로 JSONL contract를 검증한다.
 - 플랫폼별 score, cohort normalization, quota shortage와 round-robin은 unit test로 검증한다.
 - style quality gate는 얕은 글, 광고성 글, 구조화된 문제 해결 글을 fixture로 검증한다.
