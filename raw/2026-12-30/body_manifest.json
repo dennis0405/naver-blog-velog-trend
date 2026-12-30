@@ -1,0 +1,367 @@
+{
+  "created_at": "2026-12-30T12:20:50+09:00",
+  "items": [
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "5c101fc81862fd7eaec0c21bc4759b79d8df33aa8574ca34d680dfeda81c4b92",
+      "canonical_url": "https://blog.naver.com/petezone/224522873855",
+      "fetched_at": "2026-12-30T12:20:33+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "06b8b0d23a03f687a04fadc17cfc013b49d2aa794691d720da1bf670861a484a",
+      "canonical_url": "https://blog.naver.com/lived4001/224523477794",
+      "fetched_at": "2026-12-30T12:20:33+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "8342c5e6dcba8358632aca7b075ed1d846f1a64ca53dc3e2a9a010e67f5a9322",
+      "canonical_url": "https://blog.naver.com/inasnamu/224536171862",
+      "fetched_at": "2026-12-30T12:20:33+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "5a36b599f0e6532cd7c17f52d40897fd0dacacbe481ea27cda87dd8442d51e9f",
+      "canonical_url": "https://blog.naver.com/gaggultem_explorer/224529375841",
+      "fetched_at": "2026-12-30T12:20:33+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "0b281e5b5b328713288564f264b7d8b3f25a0ff09b0b46cf5b375d95c1f29106",
+      "canonical_url": "https://blog.naver.com/griing_korea/224444040397",
+      "fetched_at": "2026-12-30T12:20:33+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "a3cddf00d397e8b5681db25ce0304a687797ea7eb9e2e454337053ac2addf6cd",
+      "canonical_url": "https://blog.naver.com/skes01149/224524069218",
+      "fetched_at": "2026-12-30T12:20:33+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "edbba3c20305ee09cefbf87808fbe1d84b2389fc403f7c9aab5ea676636ec011",
+      "canonical_url": "https://blog.naver.com/k6441630/224470198304",
+      "fetched_at": "2026-12-30T12:20:33+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "382bb067eac6cbba445d8b424669ef48cdb7f6f8b71165ca0de11bd7a89ce68f",
+      "canonical_url": "https://blog.naver.com/k6441630/224469354031",
+      "fetched_at": "2026-12-30T12:20:33+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "d13ed53f252b86b13748aa66bac57f18ebe3622e4b109a60871a741f78500664",
+      "canonical_url": "https://blog.naver.com/nextdev2025/224503412826",
+      "fetched_at": "2026-12-30T12:20:33+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "363a4df79d7fc6cdbb40ba741e9291266a3f8e50af62d3a1c94e532b9cdcd466",
+      "canonical_url": "https://blog.naver.com/callijee25/224533108745",
+      "fetched_at": "2026-12-30T12:20:33+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "613833a5742346690a7cdbf72795520b0ddd61f03220167c4be6045fa7ac6102",
+      "canonical_url": "https://blog.naver.com/k_d2lay/224466660829",
+      "fetched_at": "2026-12-30T12:20:33+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "19025ebfc9ea147ea89885b14d1227c938cf41b05a3dcd0dadb910b0956b0b92",
+      "canonical_url": "https://blog.naver.com/jeannehofer/224503890620",
+      "fetched_at": "2026-12-30T12:20:33+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "3677bdf2db60e6399840c7c92cddaf86a1e024feb089bf5f2417abed1ba093b2",
+      "canonical_url": "https://blog.naver.com/junlog_03/224533918139",
+      "fetched_at": "2026-12-30T12:20:34+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "5a40f5f5b60df60f1902e72aef5b8538da9f24a5fbb1a1d1072b3312fefea87c",
+      "canonical_url": "https://blog.naver.com/kangmook83/224535302837",
+      "fetched_at": "2026-12-30T12:20:34+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "d5da29d156f011bb1e98d9a60a6d6bc9d52e59a61863f0698352c3684b1487a4",
+      "canonical_url": "https://blog.naver.com/windhillryu/224536210488",
+      "fetched_at": "2026-12-30T12:20:34+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "4d53b250f5b57e3f39af658b67c06fddc09edce8bf90d56f05e27adf33f5d4e3",
+      "canonical_url": "https://blog.naver.com/yong2nuna/224526594518",
+      "fetched_at": "2026-12-30T12:20:34+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "9f813138e14318d2c2fe00a7e2c678c135a3af4c15c6ef001784bc38871a691a",
+      "canonical_url": "https://blog.naver.com/pwb5926/224465127340",
+      "fetched_at": "2026-12-30T12:20:34+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "ba263288f7877c828254acb4d22a203c95545a5edc135e0c23aa6156b6b46c27",
+      "canonical_url": "https://blog.naver.com/anydeveloper/224478508746",
+      "fetched_at": "2026-12-30T12:20:34+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "f7fb97087b1c046542bf550bf5d5e6ae2719b626b02e46c3f4f34d672f27b32d",
+      "canonical_url": "https://blog.naver.com/jisu0259/224523172928",
+      "fetched_at": "2026-12-30T12:20:34+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "2cbeadb94c47e8b563b6fc804ba6145ec53e726fd6ddd5104a467ac93b0e550a",
+      "canonical_url": "https://blog.naver.com/sdpsehfvls/224514829653",
+      "fetched_at": "2026-12-30T12:20:34+09:00",
+      "retained_until": "2027-01-06",
+      "source": "naver",
+      "status": "error"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "08b99533-4e34-493e-a0d9-f11867638582",
+      "canonical_url": "https://velog.io/@teo/human-intelligence",
+      "fetched_at": "2026-12-30T12:20:35+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "4f665f65-0d95-4a91-bdb6-7fb22909e46c",
+      "canonical_url": "https://velog.io/@silofn523/%EC%8A%AC%EA%B8%B0%EB%A1%9C%EC%9A%B4-%ED%9A%8C%EC%82%AC%EC%83%9D%ED%99%9C-%EC%8B%A0%EC%9E%85-%EA%B0%9C%EB%B0%9C%EC%9E%90-%ED%9A%8C%EC%82%AC-%EC%A0%81%EC%9D%91%EA%B8%B0",
+      "fetched_at": "2026-12-30T12:20:36+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "8344a9be-5274-467b-87f2-36659ba07cf6",
+      "canonical_url": "https://velog.io/@velopert/2026-log",
+      "fetched_at": "2026-12-30T12:20:37+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "4d99e06c-df6d-437b-ae91-6752deaef13e",
+      "canonical_url": "https://velog.io/@agnusdei1207/DNS-recursive-query-%EC%B7%A8%EC%95%BD%EC%A0%90",
+      "fetched_at": "2026-12-30T12:20:38+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "c0124ef4-cf5a-44c7-9091-3b4d937b1773",
+      "canonical_url": "https://velog.io/@zaman/%EA%B0%9C%EB%B0%9C%EC%9E%90%EB%A1%9C-2026%EB%85%84%EC%9D%84-%EB%B3%B4%EB%82%B4%EB%A9%B0",
+      "fetched_at": "2026-12-30T12:20:39+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "d1bd5025-c355-4c81-81db-b4a26388b456",
+      "canonical_url": "https://velog.io/@embc32/Claude-Code-%EC%8A%A4%ED%82%AC%EC%97%90-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0-PostgreSQL-%EB%B0%B1%EC%97%85",
+      "fetched_at": "2026-12-30T12:20:40+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "fb05085a-5840-4b20-b205-f2a11a527b5b",
+      "canonical_url": "https://velog.io/@giyoul/Did-you-become-the-adult-you-dreamed-of",
+      "fetched_at": "2026-12-30T12:20:40+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "ed216405-3414-4c8a-8f8f-3f7ecb0e3371",
+      "canonical_url": "https://velog.io/@digitalvelog/Audio-Overview-4%EA%B0%80%EC%A7%80-%ED%8F%AC%EB%A7%B7-%EC%84%A0%ED%83%9D%EB%B2%95%EA%B3%BC-6%EC%9A%94%EC%86%8C-%EB%A7%9E%EC%B6%A4-%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8-Interactive-Mode%EC%9A%A9%EB%9F%89-%ED%95%9C%EB%8F%84-%EC%A0%95%EB%A6%AC",
+      "fetched_at": "2026-12-30T12:20:41+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "99effecb-103c-444e-9596-f4d538a2ccbd",
+      "canonical_url": "https://velog.io/@vlmbuyd/%EC%B0%B8%EC%9C%BC%EB%A1%9C-%EC%8B%9C%EC%8B%9C%ED%95%9C-%EB%AA%A8%ED%97%98%EC%9D%B4%EC%97%88%EC%96%B4",
+      "fetched_at": "2026-12-30T12:20:43+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "f13d43f1-1798-453c-a256-45871f697290",
+      "canonical_url": "https://velog.io/@taxlifenotes/%EB%AF%B8%EB%93%9C%EC%A0%80%EB%8B%88-%EC%9A%94%EA%B8%88%EC%A0%9C-%EB%84%A4-%EA%B0%80%EC%A7%80%EC%99%80-%EC%83%81%EC%97%85-%EC%9D%B4%EC%9A%A9-%EC%A1%B0%EA%B1%B4-%EB%A7%A4%EC%B6%9C-100%EB%A7%8C-%EB%8B%AC%EB%9F%AC-%EA%B8%B0%EC%A4%80",
+      "fetched_at": "2026-12-30T12:20:43+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "5382ff6c-5c3b-431a-8f87-5b6ca29f3f3d",
+      "canonical_url": "https://velog.io/@dfrake/%EC%95%84%EC%9D%B4%ED%8F%B0-%EC%95%8C%EB%9E%8C-%EB%B2%84%EA%B7%B8",
+      "fetched_at": "2026-12-30T12:20:44+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "0d8258be-237a-46b2-9cd4-803cc7bf0eac",
+      "canonical_url": "https://velog.io/@ccman82/gcp-vertex-ai-metadata-seoul-agent-lineage-maxhops-schema",
+      "fetched_at": "2026-12-30T12:20:45+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "ded3aaac-bcc1-4f76-9d88-8b418f66c8e0",
+      "canonical_url": "https://velog.io/@zaffre/2026%EB%85%84-%ED%9A%8C%EA%B3%A0",
+      "fetched_at": "2026-12-30T12:20:46+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "5f38e611-344d-423a-8ea7-653556ebab42",
+      "canonical_url": "https://velog.io/@sajuro/sajuro-engineering-04-data-lifecycle",
+      "fetched_at": "2026-12-30T12:20:47+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "c71be2f1-4814-4d5e-8691-1435dcef753c",
+      "canonical_url": "https://velog.io/@jinriro/%EB%A6%AC%EB%A1%9C%EA%B7%B8-%EB%A7%88%ED%81%AC%EB%8B%A4%EC%9A%B4-%EC%97%90%EB%94%94%ED%84%B0-%EA%B0%9C%EC%84%A0%ED%95%98%EA%B8%B0",
+      "fetched_at": "2026-12-30T12:20:48+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "39c5daf1-19d1-4605-a3fc-0d743a90effb",
+      "canonical_url": "https://velog.io/@ccman82/gcp-bigquery-json-modification-seoul-json-set-json-remove-json-strip-nulls",
+      "fetched_at": "2026-12-30T12:20:48+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "8505e476-16a7-4d52-ac85-1bbf976085f4",
+      "canonical_url": "https://velog.io/@hseungjae/2026-%EC%97%B0%EB%A7%90-%ED%9A%8C%EA%B3%A0",
+      "fetched_at": "2026-12-30T12:20:48+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "387d6e1b-ce72-419a-a6f1-dbde786a8109",
+      "canonical_url": "https://velog.io/@jbbdyee/%EB%86%80%EB%8B%A4%EA%B0%80-03-%EC%8A%B9%EC%9D%B8%EB%90%9C-%EB%AC%B8%EC%84%9C%EA%B0%80-%EA%B3%84%EC%A2%8C%EB%A1%9C-%EC%86%A1%EA%B8%88%ED%95%B4-%EC%A3%BC%EC%84%B8%EC%9A%94%EB%9D%BC%EA%B3%A0-%EB%A7%90%ED%95%9C%EB%8B%A4%EB%A9%B4",
+      "fetched_at": "2026-12-30T12:20:49+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "f4275a98-97db-4351-b5c1-a473217b0cf5",
+      "canonical_url": "https://velog.io/@gangmin0716/%EA%B2%B0%EC%A0%9C-%EB%8B%A8%EB%A7%90%EA%B8%B0%EC%97%90-Android%EB%A5%BC-%EC%98%AC%EB%A0%A4%EB%B3%B4%EC%9E%90-%ED%86%A0%EC%8A%A4-%ED%94%84%EB%A1%A0%ED%8A%B8-1.5%EC%84%B8%EB%8C%80-%EC%BB%A4%EC%8A%A4%ED%85%80-%EB%8F%84%EC%A0%84%EA%B8%B0",
+      "fetched_at": "2026-12-30T12:20:50+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    },
+    {
+      "body_path": "raw/2026-12-30/blog_bodies.jsonl",
+      "candidate_id": "d61b7ea3-3e07-4835-8a1c-97698c9b9213",
+      "canonical_url": "https://velog.io/@uiwwsw/intentframe-studio-harness-engineering",
+      "fetched_at": "2026-12-30T12:20:50+09:00",
+      "retained_until": "2027-01-06",
+      "source": "velog",
+      "status": "ok"
+    }
+  ],
+  "raw_dir": "raw/2026-12-30",
+  "retention_days": 7
+}
